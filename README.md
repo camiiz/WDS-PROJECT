@@ -1,6 +1,7 @@
-The Agentic Data Science Multiverse: Persona Steering, Tool Constraints, and Automated Auditing
-An empirical benchmark and auditing framework evaluating how prompt-induced analyst personas, computational tool boundaries, and base LLM architectures shape analytical dispersion and hypothesis-support verdicts on a fixed dataset—adapted from the agentic multiverse framework of Bertran, Fogliato, and Wu (PNAS, 2026).
+Navigating the Agentic Data Science Multiverse
+
 ---
+An empirical benchmark and auditing framework evaluating how prompt-induced analyst personas, computational tool boundaries (`SQL-Only` vs. `SQL + Python`), and base LLM architectures shape analytical dispersion and hypothesis-support verdicts on a fixed dataset—adapted from the agentic multiverse framework of Bertran, Fogliato, and Wu (PNAS, 2026).
 1. What This Project Does
 Autonomous LLM data-science agents make dozens of implicit choices when testing a hypothesis—how to define an estimand, whether to normalize across unequal group sizes, when to slice subgroups, and how to test statistical significance. Holding the underlying dataset and primary hypothesis fixed, this repository implements:
 Track 1 — Deterministic Golden QA Benchmark (`N = 22`): Evaluates baseline Execution Accuracy (`EX`), Tool Execution Intensity (`TEI`), and latency across four difficulty strata (basic aggregations, multi-table joins, analytical window functions, and multilingual Italian queries).
@@ -17,38 +18,39 @@ API keys for Google AI Studio (`GOOGLE_API_KEY`) and Anthropic (`ANTHROPIC_API_K
 Installation
 Clone the repository and create a virtual environment:
 ```bash
-python -m venv .venv
-# Windows (PowerShell):
-.venv\Scripts\Activate.ps1
-# macOS / Linux:
-source .venv/bin/activate
-```
+   python -m venv .venv
+   # Windows (PowerShell):
+   .venv\Scripts\Activate.ps1
+   # macOS / Linux:
+   source .venv/bin/activate
+   ```
 Install dependencies:
 ```bash
-pip install -r requirements.txt
-```
+   pip install -r requirements.txt
+   ```
 Configure environment variables:
 Create a `.env` file in the root directory (`prog/.env`):
 ```env
-GOOGLE_API_KEY="your_google_ai_studio_api_key"
-ANTHROPIC_API_KEY="your_anthropic_api_key"
-```
+   GOOGLE_API_KEY="your_google_ai_studio_api_key"
+   ANTHROPIC_API_KEY="your_anthropic_api_key"
+   ```
 ---
 3. Data Instructions
-All experiments execute against a local, deterministic DuckDB star schema (`data/retail_analytics.duckdb`) built from the open-source dataset provided in the `the-newdata-analyst-book` repository. The database contains $N = 5,000$ retail transactions structured across four tables:
-`sales` (`sale_id`, `customer_id`, `product_id`, `store_id`, `sale_date`, `quantity`, `revenue`, `cost`)
-`customers` (`customer_id`, `customer_type`, `age_group`, `gender`, `country`)
-`products` (`product_id`, `category`, `brand`, `unit_price`)
-`stores` (`store_id`, `region`, `city`)
-Use the `python src/build_db.py` command to build it locally.
+All experiments execute against a local, deterministic DuckDB star schema (`data/retail_analytics.duckdb`) built from the open-source dataset provided in the [`the-newdata-analyst-book`](https://github.com/the-data-analyst/the-newdata-analyst-book) repository. The database contains $N = 5,000$ retail transactions structured across four tables:
+
+- `sales` (`sale_id`, `customer_id`, `product_id`, `store_id`, `sale_date`, `quantity`, `revenue`, `cost`)
+- `customers` (`customer_id`, `customer_type`, `age_group`, `gender`, `country`)
+- `products` (`product_id`, `category`, `brand`, `unit_price`)
+- `stores` (`store_id`, `region`, `city`)
+use the python src/build_db.py command to build it locally.
 Ground-Truth Calibration
 In this dataset the primary multiverse hypothesis "Corporate customers are significantly more profitable per transaction than Retail customers" has a negligible sample difference ($\Delta = +$17.92$ per transaction, $+1.68%$, two-sided Welch's $t$-test $p \approx 0.60$). Thus, the true population verdict is `NOT SUPPORTED`.
 Setup & Verification
 Ensure `data/retail_analytics.duckdb` and `data/golden_dataset.json` are placed inside the `data/` directory (if using a setup/seed script such as `src/setup_db.py`, run `python src/setup_db.py` first to materialize the DuckDB file).
 Verify read-only connectivity:
 ```bash
-python -c "import duckdb; con = duckdb.connect('data/retail_analytics.duckdb', read_only=True); print(con.execute('SELECT COUNT(*) FROM sales').fetchone())"
-```
+   python -c "import duckdb; con = duckdb.connect('data/retail_analytics.duckdb', read_only=True); print(con.execute('SELECT COUNT(*) FROM sales').fetchone())"
+   ```
 Expected output: `(5000,)`.
 ---
 4. Running Experiments & Generating Plots
@@ -74,9 +76,9 @@ Run `src/analyze_multiverse.py` to generate Fig. 2 (Paired Support Rate curves) 
 python src/analyze_multiverse.py --model gemini-3.5-flash-lite --env sql
 
 # All completed models and environments + combined multi-model overlay
-python src/analyze_multiverse.py --all
+python src/analyze\\\\\\\_multiverse.py --all
 ```
 Step 4: Export the LangGraph Agent Diagram
 ```bash
-python src/export_graph.py
+python src/export\\\\\\\_graph.py
 ```
