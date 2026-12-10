@@ -36,7 +36,7 @@ Create a `.env` file in the root directory (`prog/.env`):
    ```
 ---
 3. Data Instructions
-All experiments execute against a local, deterministic DuckDB star schema (`data/retail_analytics.duckdb`) built from the open-source dataset provided in the [`the-newdata-analyst-book`](https://github.com/the-data-analyst/the-newdata-analyst-book?utm_source=chatgpt.com) repository. The database contains $N = 5,000$ retail transactions structured across four tables:
+All experiments execute against a local, deterministic DuckDB star schema (`data/retail_analytics.duckdb`) built from the open-source dataset provided in the [`the-newdata-analyst-book`]([https://github.com/the-data-analyst/the-newdata-analyst-book?utm_source=chatgpt.com](https://github.com/the-data-analyst/the-new-data-analyst-book)) repository. The database contains $N = 5,000$ retail transactions structured across four tables:
 
 - `sales` (`sale_id`, `customer_id`, `product_id`, `store_id`, `sale_date`, `quantity`, `revenue`, `cost`)
 - `customers` (`customer_id`, `customer_type`, `age_group`, `gender`, `country`)
