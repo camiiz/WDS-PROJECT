@@ -2,7 +2,7 @@
 
 An empirical benchmark and auditing framework evaluating how **prompt-induced analyst personas**, **computational tool boundaries (`SQL-Only` vs. `SQL + Python`)**, and **base LLM architectures** shape analytical dispersion and hypothesis-support verdicts on a fixed dataset—adapted from the agentic multiverse framework of Bertran, Fogliato, and Wu (*PNAS*, 2026).
 
-\---
+
 
 ## 1\. What This Project Does
 
