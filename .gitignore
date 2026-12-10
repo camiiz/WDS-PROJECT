@@ -1,0 +1,26 @@
+# Secrets & API Keys
+.env
+.env.*
+
+# Virtual Environment & Python Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Database Files (Rebuilt reproducibly via src/build_db.py)
+*.duckdb
+*.duckdb.wal
+data/
+the-new-data-analyst-book/
+
+# Experiment Shards & Large Raw Outputs
+results/shards/
+results/
+
+# IDE & OS Files
+.vscode/
+.DS_Store
+Thumbs.db
